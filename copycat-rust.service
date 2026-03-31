@@ -1,0 +1,15 @@
+[Unit]
+Description=Copycat Secret Store Telegram Bot (Rust)
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/copycat-rust
+ExecStart=/opt/copycat-rust/copycat
+EnvironmentFile=/opt/copycat-rust/.env
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
